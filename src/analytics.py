@@ -51,3 +51,8 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_average_close(prices):
+    closes = [row["close"] for row in prices]
+    return sum(closes) / len(closes)
