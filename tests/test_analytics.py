@@ -31,8 +31,17 @@ def aapl():
 
 
 def test_calculate_relative_performance_is_instrument_minus_benchmark():
-    # Nominal case: 10 % for the instrument, 4 % for the benchmark -> +6 points
-    assert calculate_relative_performance(10.0, 4.0) == 6.0
+    # Nominal case: instrument 100 -> 110 (+10 %), benchmark 100 -> 104 (+4 %) -> +6 points
+    instrument = [{"close": 100.0}, {"close": 110.0}]
+    benchmark = [{"close": 100.0}, {"close": 104.0}]
+    assert calculate_relative_performance(instrument, benchmark) == pytest.approx(6.0)
+
+
+def test_calculate_relative_performance_on_td_data(aapl):
+    # Known value (TD07): AAPL +6.48 % vs SP500 +2.15 % -> +4.33 points
+    assert calculate_relative_performance(aapl, load_sample_rows("SP500")) == pytest.approx(
+        4.33, abs=0.01
+    )
 
 
 def test_calculate_period_return_known_value(aapl):

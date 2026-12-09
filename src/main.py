@@ -171,8 +171,8 @@ def build_market_snapshot(data_source=DATA_SOURCE):
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
         "relative_performance": calculate_relative_performance(
-            instrument_return,
-            benchmark_return,
+            aligned_instrument,
+            aligned_benchmark,
         ),
         "instrument_base_100": calculate_base_100(aligned_instrument),
         "benchmark_base_100": calculate_base_100(aligned_benchmark),

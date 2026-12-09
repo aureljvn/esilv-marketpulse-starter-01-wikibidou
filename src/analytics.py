@@ -34,10 +34,14 @@ def calculate_period_return(prices):
 
 
 def calculate_relative_performance(
-    instrument_return,
-    benchmark_return,
+    instrument_prices,
+    benchmark_prices,
 ):
-    return instrument_return - benchmark_return
+    """Instrument period return minus benchmark period return, in percentage points.
+
+    Breaking change (v1.0.0): takes the two aligned price series instead of two returns.
+    """
+    return calculate_period_return(instrument_prices) - calculate_period_return(benchmark_prices)
 
 
 def calculate_base_100(prices):
