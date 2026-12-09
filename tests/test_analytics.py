@@ -57,3 +57,9 @@ def test_calculate_average_close_known_value():
     # Hand-computed: (250 + 260 + 270) / 3 = 260
     rows = [{"close": 250.0}, {"close": 260.0}, {"close": 270.0}]
     assert calculate_average_close(rows) == pytest.approx(260.0)
+
+
+def test_calculate_period_return_empty_list_raises():
+    # Error case: no observation at all must raise a clear ValueError
+    with pytest.raises(ValueError):
+        calculate_period_return([])
