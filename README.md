@@ -69,6 +69,35 @@ main.py main() / dashboard.py  ->  terminal / Dash presentation
 
 `analytics.py` contains no provider identifier. `dashboard.py` calls no provider and contains no formula.
 
+## Continuous integration and releases
+
+Every pull request and every push (except on `main`) runs `.github/workflows/ci.yml`:
+
+1. `lint`: `ruff check .` and `ruff format --check .`
+2. `test`: `pytest -q`, only if `lint` is green (`needs: lint`)
+
+Each merge into `main` runs `.github/workflows/release.yml`: it calls the same CI, then
+`scripts/next_version.sh` computes the next version from the Conventional Commit messages
+since the last tag, and an annotated tag is pushed:
+
+| Commit / PR title starts with | Bump | Example |
+|---|---|---|
+| `fix:` | PATCH | v0.2.0 -> v0.2.1 |
+| `feat:` | MINOR | v0.1.0 -> v0.2.0 |
+| `feat!:` or `BREAKING CHANGE` | MAJOR | v0.2.1 -> v1.0.0 |
+| `docs:`, `test:`, `ci:`, `chore:` | none | no tag |
+
+`main` is protected: a pull request with green `lint` and `test` checks is required to merge.
+PRs are merged with "Squash and merge", so the PR title becomes the commit message on `main`.
+
+Run the checks locally:
+
+```bash
+python -m pip install -r requirements.txt
+ruff check . && ruff format --check .
+pytest -q
+```
+
 ## Environment constraints
 
 - Bloomberg LIVE is not available outside the authorized classroom environment; the default run uses APPROVED_SAMPLE.
