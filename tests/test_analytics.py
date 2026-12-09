@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from analytics import (
+    calculate_average_close,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -50,3 +51,9 @@ def test_calculate_base_100_starts_at_100(ticker):
     # Bonus parametrize: the same behaviour on both series of our data
     base_100 = calculate_base_100(load_sample_rows(ticker))
     assert base_100[0]["value"] == pytest.approx(100.0)
+
+
+def test_calculate_average_close_known_value():
+    # Hand-computed: (250 + 260 + 270) / 3 = 260
+    rows = [{"close": 250.0}, {"close": 260.0}, {"close": 270.0}]
+    assert calculate_average_close(rows) == pytest.approx(260.0)
