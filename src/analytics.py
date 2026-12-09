@@ -1,3 +1,4 @@
+import os
 """Provider-neutral comparison logic for MarketPulse.
 
 Every function receives canonical rows (date, ticker, open, high, low,
